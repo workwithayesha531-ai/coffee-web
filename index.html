@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bean Scene Coffee</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1e1e1e;
+            color: #f5f0eb;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.4s ease;
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(30, 30, 30, 0.95);
+            padding: 15px 60px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: #c8956c;
+        }
+
+        .logo span {
+            color: #f5f0eb;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 15px;
+            font-weight: 400;
+            color: #ccc;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #c8956c;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: #c8956c;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-btn {
+            padding: 10px 28px;
+            background: #c8956c;
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #b07d55;
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 2px;
+            background: #f5f0eb;
+            transition: all 0.3s;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 120px 60px 80px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 70% 50%, rgba(200, 149, 108, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 30% 80%, rgba(200, 149, 108, 0.08) 0%, transparent 40%);
+            z-index: 0;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            width: 100%;
+            gap: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 6px 18px;
+            border: 1px solid rgba(200, 149, 108, 0.4);
+            border-radius: 20px;
+            font-size: 13px;
+            color: #c8956c;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 58px;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .hero-text h1 span {
+            color: #c8956c;
+        }
+
+        .hero-text p {
+            font-size: 16px;
+            color: #aaa;
+            line-height: 1.7;
+            margin-bottom: 35px;
+            max-width: 480px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            padding: 14px 36px;
+            background: #c8956c;
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #b07d55;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(200, 149, 108, 0.3);
+        }
+
+        .btn-outline {
+            padding: 14px 36px;
+            background: transparent;
+            color: #f5f0eb;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            border-color: #c8956c;
+            color: #c8956c;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .coffee-cup-wrapper {
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(200, 149, 108, 0.15), transparent 70%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .coffee-cup-wrapper::before {
+            content: '';
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            border: 1px solid rgba(200, 149, 108, 0.15);
+            animation: pulse-ring 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes pulse-ring {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.08); opacity: 1; }
+        }
+
+        .coffee-img {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 45px;
+        }
+
+        .stat-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: #c8956c;
+        }
+
+        .stat-item p {
+            font-size: 13px;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .features {
+            padding: 100px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 13px;
+            color: #c8956c;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            font-size: 15px;
+            color: #888;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s;
+        }
+
+        .feature-card:hover {
+            background: rgba(200, 149, 108, 0.08);
+            border-color: rgba(200, 149, 108, 0.2);
+            transform: translateY(-8px);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(200, 149, 108, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            color: #c8956c;
+        }
+
+        .feature-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #888;
+            line-height: 1.6;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about {
+            padding: 100px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 70px;
+        }
+
+        .about-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .about-img {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 20px;
+            object-fit: cover;
+            aspect-ratio: 4/5;
+        }
+
+        .about-image-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: #c8956c;
+            color: #fff;
+            padding: 20px 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .about-image-badge h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+        }
+
+        .about-image-badge p {
+            font-size: 13px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: #fff;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .about-text h2 span {
+            color: #c8956c;
+        }
+
+        .about-text p {
+            font-size: 15px;
+            color: #999;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .about-list {
+            margin: 25px 0;
+        }
+
+        .about-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: #ccc;
+        }
+
+        .about-list li i {
+            color: #c8956c;
+            font-size: 16px;
+        }
+
+        /* ===== MENU SECTION ===== */
+        .menu {
+            padding: 100px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .menu-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(200, 149, 108, 0.3);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .menu-card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .menu-card:hover .menu-card-img {
+            transform: scale(1.05);
+        }
+
+        .menu-card-img-wrapper {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-price-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #c8956c;
+            color: #fff;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .menu-card-body {
+            padding: 22px;
+        }
+
+        .menu-card-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .menu-card-body p {
+            font-size: 13px;
+            color: #888;
+            line-height: 1.5;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            padding: 100px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 35px 30px;
+            transition: all 0.4s;
+        }
+
+        .testimonial-card:hover {
+            border-color: rgba(200, 149, 108, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .stars {
+            color: #c8956c;
+            margin-bottom: 18px;
+            font-size: 16px;
+        }
+
+        .testimonial-card p {
+            font-size: 15px;
+            color: #bbb;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .testimonial-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(200, 149, 108, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: #c8956c;
+            font-weight: 700;
+        }
+
+        .testimonial-info h4 {
+            font-size: 15px;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .testimonial-info span {
+            font-size: 13px;
+            color: #888;
+        }
+
+        /* ===== CTA / NEWSLETTER ===== */
+        .newsletter {
+            padding: 100px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .newsletter-box {
+            background: linear-gradient(135deg, rgba(200, 149, 108, 0.15), rgba(200, 149, 108, 0.05));
+            border: 1px solid rgba(200, 149, 108, 0.2);
+            border-radius: 25px;
+            padding: 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(200, 149, 108, 0.08);
+        }
+
+        .newsletter-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            color: #fff;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .newsletter-box p {
+            font-size: 15px;
+            color: #aaa;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .newsletter-form {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .newsletter-form input {
+            padding: 15px 25px;
+            width: 320px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .newsletter-form input::placeholder {
+            color: #777;
+        }
+
+        .newsletter-form input:focus {
+            border-color: #c8956c;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            padding: 60px 60px 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .logo {
+            font-size: 28px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: #888;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .social-links a:hover {
+            background: #c8956c;
+            border-color: #c8956c;
+            color: #fff;
+        }
+
+        .footer-col h4 {
+            font-size: 16px;
+            color: #fff;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            font-size: 14px;
+            color: #888;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #c8956c;
+        }
+
+        .footer-col ul li i {
+            margin-right: 8px;
+            color: #c8956c;
+            font-size: 13px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== MOBILE RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .navbar {
+                padding: 18px 30px;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 260px;
+                height: 100vh;
+                background: rgba(30, 30, 30, 0.98);
+                flex-direction: column;
+                justify-content: center;
+                padding: 40px;
+                transition: right 0.4s ease;
+                gap: 25px;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+
+            .hero {
+                padding: 120px 30px 60px;
+            }
+
+            .hero-content {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 40px;
+            }
+
+            .hero-text p {
+                max-width: 100%;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .coffee-cup-wrapper {
+                width: 280px;
+                height: 280px;
+            }
+
+            .coffee-img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .about-content {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .about-img {
+                max-width: 100%;
+            }
+
+            .about-text h2 {
+                font-size: 34px;
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .newsletter-box {
+                padding: 40px 25px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .newsletter-form input {
+                width: 100%;
+                max-width: 320px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .section-header h2 {
+                font-size: 34px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-text h1 {
+                font-size: 32px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                max-width: 350px;
+                margin: 0 auto;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stats {
+                gap: 25px;
+            }
+
+            .stat-item h3 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">Bean<span>Scene</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><button class="nav-btn" onclick="document.getElementById('newsletter').scrollIntoView({behavior:'smooth'})">Order Now</button></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-text fade-up">
+                <span class="hero-tag">☕ Premium Coffee Experience</span>
+                <h1>The Best <span>Coffee</span> In Town Starts Here</h1>
+                <p>Welcome to Bean Scene — where every cup tells a story. We craft the finest coffee with love, passion, and the best beans sourced from around the world.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Explore Menu</button>
+                    <button class="btn-outline" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Our Story</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>50+</h3>
+                        <p>Coffee Varieties</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>10K+</h3>
+                        <p>Happy Customers</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>15+</h3>
+                        <p>Years Experience</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image fade-up">
+                <div class="coffee-cup-wrapper">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=400&fit=crop" alt="Coffee Cup" class="coffee-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURES SECTION ===== -->
+    <section class="features" id="features">
+        <div class="section-header fade-up">
+            <span class="section-tag">Why Choose Us</span>
+            <h2>What Makes Us Special</h2>
+            <p>We are dedicated to providing the best coffee experience with quality ingredients and a warm atmosphere.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card fade-up">
+                <div class="feature-icon">
+                    <i class="fas fa-mug-hot"></i>
+                </div>
+                <h3>Best Quality Beans</h3>
+                <p>We source our beans from the finest farms across Colombia, Ethiopia, and Brazil for an unmatched taste.</p>
+            </div>
+            <div class="feature-card fade-up">
+                <div class="feature-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>100% Organic</h3>
+                <p>All our ingredients are natural and organic. No artificial flavors or preservatives — just pure coffee.</p>
+            </div>
+            <div class="feature-card fade-up">
+                <div class="feature-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3>Fast Delivery</h3>
+                <p>Get your favorite coffee delivered to your doorstep in under 30 minutes. Hot, fresh, and ready to enjoy.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <div class="about-image fade-up">
+                <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=500&h=600&fit=crop" alt="About Bean Scene" class="about-img">
+                <div class="about-image-badge">
+                    <h3>15+</h3>
+                    <p>Years of Experience</p>
+                </div>
+            </div>
+            <div class="about-text fade-up">
+                <span class="section-tag">Our Story</span>
+                <h2>We Serve The Best <span>Coffee</span> For Our Customers</h2>
+                <p>Started in 2009, Bean Scene began as a small neighborhood café with a big dream — to serve the perfect cup of coffee to everyone who walks through our doors.</p>
+                <p>Today, we continue that tradition with the same passion and dedication, using only the finest beans and time-honored brewing techniques.</p>
+                <ul class="about-list">
+                    <li><i class="fas fa-check-circle"></i> Expertly roasted & ground in-house</li>
+                    <li><i class="fas fa-check-circle"></i> Eco-friendly packaging</li>
+                    <li><i class="fas fa-check-circle"></i> Skilled baristas & cozy ambiance</li>
+                    <li><i class="fas fa-check-circle"></i> Loyalty rewards program</li>
+                </ul>
+                <button class="btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">View Our Menu</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MENU SECTION ===== -->
+    <section class="menu" id="menu">
+        <div class="section-header fade-up">
+            <span class="section-tag">Our Menu</span>
+            <h2>Popular Coffee Drinks</h2>
+            <p>Explore our most loved coffee creations, handcrafted by our expert baristas.</p>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-card fade-up">
+                <div class="menu-card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&h=300&fit=crop" alt="Cappuccino" class="menu-card-img">
+                    <span class="menu-price-tag">$4.99</span>
+                </div>
+                <div class="menu-card-body">
+                    <h3>Cappuccino</h3>
+                    <p>Rich espresso with steamed milk foam and a touch of cinnamon.</p>
+                </div>
+            </div>
+            <div class="menu-card fade-up">
+                <div class="menu-card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?w=400&h=300&fit=crop" alt="Latte" class="menu-card-img">
+                    <span class="menu-price-tag">$5.49</span>
+                </div>
+                <div class="menu-card-body">
+                    <h3>Café Latte</h3>
+                    <p>Smooth espresso combined with velvety steamed milk.</p>
+                </div>
+            </div>
+            <div class="menu-card fade-up">
+                <div class="menu-card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&h=300&fit=crop" alt="Espresso" class="menu-card-img">
+                    <span class="menu-price-tag">$3.99</span>
+                </div>
+                <div class="menu-card-body">
+                    <h3>Espresso</h3>
+                    <p>Bold and intense, our signature double shot espresso.</p>
+                </div>
+            </div>
+            <div class="menu-card fade-up">
+                <div class="menu-card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=400&h=300&fit=crop" alt="Mocha" class="menu-card-img">
+                    <span class="menu-price-tag">$5.99</span>
+                </div>
+                <div class="menu-card-body">
+                    <h3>Mocha Delight</h3>
+                    <p>Espresso meets chocolate with whipped cream on top.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS SECTION ===== -->
+    <section class="testimonials" id="reviews">
+        <div class="section-header fade-up">
+            <span class="section-tag">Testimonials</span>
+            <h2>What Our Customers Say</h2>
+            <p>Don't just take our word for it — hear from our happy customers.</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card fade-up">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"The best coffee I've ever had! The atmosphere is so cozy and the staff is incredibly friendly. I come here every morning."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">A</div>
+                    <div class="testimonial-info">
+                        <h4>Ahmed Khan</h4>
+                        <span>Regular Customer</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card fade-up">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"Bean Scene has become my go-to spot for work and meetings. The WiFi is great and their cappuccino is absolutely divine!"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">S</div>
+                    <div class="testimonial-info">
+                        <h4>Sara Ali</h4>
+                        <span>Freelancer</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card fade-up">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p>"Amazing quality and the delivery is super fast. The mocha is to die for! Highly recommend to all coffee lovers out there."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">H</div>
+                    <div class="testimonial-info">
+                        <h4>Hamza Raza</h4>
+                        <span>Coffee Enthusiast</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NEWSLETTER / CTA ===== -->
+    <section class="newsletter" id="newsletter">
+        <div class="newsletter-box fade-up">
+            <h2>Get 20% Off Your First Order</h2>
+            <p>Subscribe to our newsletter and get exclusive offers, new menu updates, and a discount on your first order!</p>
+            <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+                <input type="email" placeholder="Enter your email address" required id="emailInput">
+                <button type="submit" class="btn-primary">Subscribe</button>
+            </form>
+            <p id="subscribeMsg" style="margin-top: 15px; color: #c8956c; font-size: 14px; display: none;"></p>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo">Bean<span>Scene</span></a>
+                <p>Crafting the perfect cup of coffee since 2009. Visit us and experience the difference quality makes.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Our Menu</h4>
+                <ul>
+                    <li><a href="#">Espresso</a></li>
+                    <li><a href="#">Cappuccino</a></li>
+                    <li><a href="#">Café Latte</a></li>
+                    <li><a href="#">Mocha Delight</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Coffee Street, Lahore</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> +92 300 1234567</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> hello@beanscene.com</a></li>
+                    <li><a href="#"><i class="fas fa-clock"></i> Mon-Sun: 7AM - 10PM</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Bean Scene Coffee. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // === Navbar scroll effect ===
+        window.addEventListener('scroll', function() {
+            var navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // === Mobile menu toggle ===
+        function toggleMenu() {
+            var navLinks = document.getElementById('navLinks');
+            var hamburger = document.getElementById('hamburger');
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('.nav-links a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                document.getElementById('navLinks').classList.remove('active');
+                document.getElementById('hamburger').classList.remove('active');
+            });
+        });
+
+        // === Scroll animations ===
+        function handleScrollAnimations() {
+            var elements = document.querySelectorAll('.fade-up');
+            elements.forEach(function(el) {
+                var rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 80) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', handleScrollAnimations);
+        window.addEventListener('load', handleScrollAnimations);
+
+        // === Newsletter subscribe ===
+        function handleSubscribe(e) {
+            e.preventDefault();
+            var email = document.getElementById('emailInput').value;
+            var msg = document.getElementById('subscribeMsg');
+            msg.style.display = 'block';
+            msg.textContent = 'Thank you for subscribing! Check your email for the discount code ☕';
+            document.getElementById('emailInput').value = '';
+
+            setTimeout(function() {
+                msg.style.display = 'none';
+            }, 4000);
+        }
+    </script>
+
+</body>
+</html>
